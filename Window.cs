@@ -54,6 +54,9 @@ internal sealed class Window : Form
     internal Window(bool showOffline, params string[] review)
     {
         restore=review;
+        // .NET Framework 無法從 UNC 路徑擷取圖示，改用預設圖示。
+        string path=Application.ExecutablePath;
+        if (!new Uri(path).IsUnc) Icon=Icon.ExtractAssociatedIcon(path);
         using (Graphics g=Graphics.FromHwnd(IntPtr.Zero)) unit=(int)g.DpiX;
         AutoScaleMode=AutoScaleMode.None;
         Font=new Font("Microsoft JhengHei UI",10);
@@ -265,7 +268,7 @@ internal sealed class Window : Form
     {
         bool foreign=list.Any(Other);
         var box=new Form { Text=offline ? "確認清除離線裝置" : foreign ? "確認離線解除配對" : "確認解除配對",
-            StartPosition=FormStartPosition.CenterParent, Font=Font, ShowInTaskbar=false,
+            StartPosition=FormStartPosition.CenterParent, Font=Font, Icon=Icon, ShowInTaskbar=false,
             Size=new Size(Math.Min(Width,Px(850)),Math.Min(Height,Px(440))), MinimizeBox=false,
             MinimumSize=new Size(Px(520),Px(330)), BackColor=Paper, Padding=new Padding(Px(16)) };
         var top=Line();
@@ -368,7 +371,7 @@ internal sealed class Window : Form
             if (offline) summary+="若中途停止，部分服務可能已移除。重插接收器後舊配對可能再出現。";
             else if (pending.Count>0) summary+=batchError ?? "請查看各筆原因。";
             Note(summary,pending.Count>0);
-            using (var report=new Form { Text="處理結果", StartPosition=FormStartPosition.CenterParent,Font=Font,
+            using (var report=new Form { Text="處理結果", StartPosition=FormStartPosition.CenterParent, Font=Font, Icon=Icon,
                         Size=new Size(Math.Min(Width,Px(820)),Math.Min(Height,Px(425))),ShowInTaskbar=false })
             {
                 report.Controls.Add(new TextBox { Multiline=true, ReadOnly=true, Dock=DockStyle.Fill,

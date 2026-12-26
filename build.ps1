@@ -16,6 +16,7 @@ New-Item -ItemType Directory -Force -Path qa | Out-Null
 if ($LASTEXITCODE) { throw 'Helper build failed.' }
 $hash=(Get-FileHash -LiteralPath qa\PairMaintenance.exe -Algorithm SHA256).Hash
 'internal static class Payload { internal const string Hash="'+$hash+'"; }' | Set-Content qa\Payload.cs -Encoding ascii
+$refs += '/win32icon:BluetoothPairs.ico'
 & "$fx\csc.exe" /target:winexe /out:bin\BluetoothPairs.exe /resource:qa\PairMaintenance.exe,PairMaintenance @refs Window.cs qa\Payload.cs
 if ($LASTEXITCODE) { throw 'Build failed.' }
 if ($Test) {

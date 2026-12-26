@@ -67,6 +67,8 @@ internal static class Tests
         Assert(scan.Recheck(Entry.Pair(a.Id,false,"其他名稱"))==null,"device changed");
         using (var w=new Window(false))
         {
+            using (var plain=new Form())
+                Assert(w.ShowIcon && (w.Icon!=plain.Icon || new Uri(Application.ExecutablePath).IsUnc),"主視窗使用自訂圖示");
             w.ShowRows(scan,new List<Entry>());
             Assert(w.Selected().Count==0,"default selection");
             w.ShowRows(scan,new List<Entry>{b});
@@ -78,6 +80,7 @@ internal static class Tests
             Assert(w.Selected().Count==2,"multi");
             using (var dialog=w.Review(w.Selected()))
             {
+                Assert(dialog.ShowIcon && dialog.Icon==w.Icon,"確認視窗沿用主視窗圖示");
                 Assert(dialog.AcceptButton==dialog.CancelButton,"safe default");
                 dialog.Shown += delegate { dialog.CancelButton.PerformClick(); };
                 Assert(dialog.ShowDialog()==DialogResult.Cancel,"cancelled");
