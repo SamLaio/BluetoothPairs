@@ -1,7 +1,7 @@
 # 建置、唯讀測試與本機交付檔
 /bin/
 /qa/
-/outputs/
+/release/
 /obj/
 *.exe
 *.pdb
