@@ -1,0 +1,25 @@
+# 建置、唯讀測試與本機交付檔
+/bin/
+/qa/
+/outputs/
+/obj/
+*.exe
+*.pdb
+
+# 開發環境與本機診斷資料
+.vs/
+*.suo
+*.user
+*.log
+*.dmp
+*.reg
+
+# 本機設定與簽章金鑰
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
